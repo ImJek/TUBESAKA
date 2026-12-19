@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Analisis Binary Search - Students Performance</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      max-width: 980px;
+      margin: 2rem auto;
+      padding: 0 1rem;
+      color: #1e293b;
+      background: #f8fafc;
+      line-height: 1.5;
+    }
+    h1 { margin-bottom: 0.25rem; }
+    .subtitle { color: #475569; margin-top: 0; margin-bottom: 1.5rem; font-size: 0.95rem; }
+    .card {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 1.25rem;
+      margin-bottom: 1.25rem;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+    }
+    h2 { margin-top: 0; font-size: 1.15rem; }
+    .row {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      align-items: flex-end;
+    }
+    label {
+      display: flex;
+      flex-direction: column;
+      font-size: 0.88rem;
+      font-weight: 600;
+      gap: 0.35rem;
+    }
+    input, select, button {
+      padding: 0.55rem 0.75rem;
+      font-size: 0.92rem;
+      border-radius: 6px;
+      border: 1px solid #94a3b8;
+    }
+    button {
+      background: #2563eb;
+      color: #ffffff;
+      border: none;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    button:hover { background: #1d4ed8; }
+    button.secondary { background: #0f766e; }
+    button.secondary:hover { background: #115e59; }
+    .status {
+      margin-top: 0.75rem;
+      font-size: 0.88rem;
+      color: #0f766e;
+      font-weight: 500;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+    .box {
+      background: #f1f5f9;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 0.85rem;
+      font-size: 0.9rem;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 1rem;
+      font-size: 0.9rem;
+    }
+    th, td {
+      border: 1px solid #cbd5e1;
+      padding: 0.55rem 0.65rem;
+      text-align: left;
+    }
+    th { background: #e2e8f0; }
+    .chart-wrap { margin-top: 1.25rem; }
+  </style>
+</head>
+<body>
+  <h1>Binary Search: Iteratif vs. Rekursif</h1>
+  <p class="subtitle">Pencarian berdasarkan nilai akhir terurut pada dataset <strong>Students Performance in Exams</strong></p>
+
+  <!-- Dataset & Pencarian Tunggal -->
+  <div class="card">
+    <h2>1. Dataset &amp; Uji Pencarian Nilai Akhir</h2>
+    <div class="row">
+      <label>
+        Upload CSV (Opsional)
+        <input type="file" id="csvInput" accept=".csv,text/csv" />
+      </label>
+      <label>
+        Ukuran Input (n)
+        <select id="sizeSelect">
+          <option value="100">100 (Sampling)</option>
+          <option value="1000" selected>1.000 (Dataset Asli)</option>
+          <option value="5000">5.000 (Bootstrap)</option>
+          <option value="10000">10.000 (Bootstrap)</option>
+          <option value="50000">50.000 (Bootstrap)</option>
+          <option value="100000">100.000 (Bootstrap)</option>
+        </select>
+      </label>
+      <label>
+        Target Nilai Akhir (0–100)
+        <input type="number" id="targetInput" step="0.01" min="0" max="100" value="72.67" />
+      </label>
+      <button id="searchBtn" type="button">Cari Nilai</button>
+    </div>
+
+    <div class="status" id="datasetStatus">Memuat StudentsPerformance.csv...</div>
+
+    <div class="grid-2">
+      <div class="box" id="iterBox"><strong>Binary Search Iteratif:</strong> Menunggu pengujian</div>
+      <div class="box" id="recBox"><strong>Binary Search Rekursif:</strong> Menunggu pengujian</div>
+    </div>
+  </div>
+
+  <!-- Benchmark Multi-Ukuran -->
+  <div class="card">
+    <h2>2. Benchmark Running Time &amp; Grafik</h2>
+    <div class="row">
+      <label>
+        Skenario Pengujian
+        <select id="scenarioSelect">
+          <option value="best">Best Case (Target di Tengah)</option>
+          <option value="average" selected>Average Case (Target di Kuartil)</option>
+          <option value="worst">Worst Case (Target Tidak Ada: -1)</option>
+        </select>
+      </label>
+      <button id="benchmarkBtn" class="secondary" type="button">Jalankan Benchmark</button>
+    </div>
+
+    <table id="resultTable">
+      <thead>
+        <tr>
+          <th>Ukuran Input (n)</th>
+          <th>Target</th>
+          <th>Iteratif (ms)</th>
+          <th>Rekursif (ms)</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+
+    <div class="chart-wrap">
+      <canvas id="chartCanvas" height="115"></canvas>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
